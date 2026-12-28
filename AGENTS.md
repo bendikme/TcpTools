@@ -32,3 +32,19 @@ needs the page, ask the person to open https://portal.dynatec.no/project and try
 5. **Never** put secrets, tokens, passwords, customer personal data or production connection strings in an issue or a comment.
 6. Severity: Critical (data loss, security, production down), Major (a main function broken, no workaround), Minor (default), Trivial (cosmetic).
    Write in English; the person may write in Norwegian.
+
+## When the work is finished
+
+Do this without asking, unless the user has said otherwise:
+
+1. **Check.** Run this repository's checks. Only finished work with green checks goes on to the next steps.
+2. **Commit, merge and push.** Commit all of the work, bring in the newest `origin/master`, merge to `master` and push. Where CI runs, read its
+   conclusion: a run that has ended is not always a run that passed.
+3. **Release** the way this repository releases. If it has no releases, the push is the last step. A rule in this file that a deploy or a
+   release must be asked for still applies.
+4. **Clean up what you made.** Delete temporary files, logs, builds and test data, stop the processes you started, and remove your worktrees
+   and your merged branches, also on `origin`. Remove links in a worktree (such as `node_modules`) before the worktree itself, or the
+   delete can follow them into the main checkout.
+5. **Leave what others made.** Another session's worktree, branch, uncommitted files or processes are not yours to remove.
+
+Then say what was released, and what is left, if anything.
