@@ -8,19 +8,9 @@ This repository's issues — bugs, features, improvements, tasks and questions �
 GitHub issues, TODO files or final reports: **TcpTools** (product key `TCPTOOLS`). People see them at `https://portal.dynatec.no/project#/products/TCPTOOLS`; an issue's key
 looks like `TCPTOOLS-12`.
 
-**How an agent reaches it.** Through the DYNATEC Portal's MCP server: `call_application_tool` with application `DynatecProject` (read a tool's
-definition first with `application_tools`). DYNATEC Project's tools run in the person's open DYNATEC Project page: if a tool answers that it
-needs the page, ask the person to open https://portal.dynatec.no/project and try again. Tools:
+Use Portal MCP application_tools to read each needed schema first, then call_application_tool (DynatecProject). If the page is required, ask the user to open https://portal.dynatec.no/project and retry. Use get_item/update_item for details and progress, add_git_link for Git links, list_products/add_product_area for areas and plan_product_release/product_release_notes for releases.
 
-| Tool | Use |
-| --- | --- |
-| `find_product_issues` | `{ product: "TCPTOOLS", open: true, q }` — before starting work, look for the issue it belongs to |
-| `create_product_issue` | `{ product: "TCPTOOLS", title, kind: Bug \| Feature \| Improvement \| Task \| Question, severity, description, area?, foundInVersion?, targetVersion? }` |
-| `get_item`, `update_item` | read an issue (`TCPTOOLS-12`) in full; change its state, assignee, priority, or add a comment |
-| `add_git_link` | link a commit, pull request or branch to an issue |
-| `list_products`, `add_product_area`, `plan_product_release`, `product_release_notes` | the product's areas and releases; release notes are made from the Done issues |
-
-**All agent work is logged in the tracker — across the whole DYNATEC suite** (the user, 2026-11-15: *"from now ALL our agent work shall be logged through the dynatec project issue tracker"*, *"This applies to the whole suite of products"*). The same rule holds in every DYNATEC repository and product, this one included. Every piece of work an agent does — a feature, a fix however small, a refactor, a dependency or security update, a test or tooling change, a release, a deploy, an investigation — has an issue: found first, or created before the work starts, in the product it changes; work that spans several products has an issue in each of them, linked to one another in their comments. No commit, release or deploy without one. The issue's comments are the work's log: what was done, where (commits, release, deploy) and how it was verified (tests, checks, what was looked at), written as the work moves, not only at the end.
+All suite work, including investigations, small fixes, tests, tooling, dependencies and deployments, needs an issue before starting. Find or create one per affected product and cross-link them in comments. No commit, release or deploy without one. Log progress, verification, commits, releases and deployments in issue comments as you go.
 
 **Rules.**
 1. **Look first, then work.** Before ANY change, find its issue (`find_product_issues`); when there is none, create one — every piece of work has one, however small.
@@ -48,3 +38,7 @@ Do this without asking, unless the user has said otherwise:
 5. **Leave what others made.** Another session's worktree, branch, uncommitted files or processes are not yours to remove.
 
 Then say what was released, and what is left, if anything.
+
+## Efficient agent work
+
+Use the lightest capable model (GPT-6 Luna, Claude Haiku, Gemini Flash) for routine files, tracker updates and checks. Delegate independent batches when supported and cheaper, with minimal context. Do tiny tasks directly. Reserve complex work and final review for GPT-6.3 Astra, Claude Opus or Gemini Pro. Use available equivalents or continue locally. Search first, read relevant sections, reuse issue keys and summarize logs. Keep every required read, registration, progress update, test, push, CI check, approval and release.
